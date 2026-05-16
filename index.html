@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CPU Scheduler — Round Robin vs Priority</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-dots">
+        <div class="ld" style="background:var(--rr)"></div>
+        <div class="ld" style="background:var(--pr)"></div>
+      </div>
+      CPU Scheduler Simulator
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
+  </div>
+
+  <div class="shell">
+    <div class="hero">
+      <div class="hero-badge">OS Project C3 — Algorithm Comparison</div>
+      <h1><span class="rr">Round Robin</span> vs <span class="pr">Priority</span> Scheduler</h1>
+      <p class="hero-sub">Compare fairness and urgency-driven scheduling side by side</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Preset Test Scenarios</div>
+      <div class="sc-row">
+        <button class="sc-btn" id="sc-A" onclick="loadScenario('A')">A — Normal</button>
+        <button class="sc-btn" id="sc-B" onclick="loadScenario('B')">B — Urgency</button>
+        <button class="sc-btn" id="sc-C" onclick="loadScenario('C')">C — Fairness</button>
+        <button class="sc-btn" id="sc-D" onclick="loadScenario('D')">D — Starvation</button>
+        <button class="sc-btn" id="sc-E" onclick="loadScenario('E')">E — Invalid</button>
+      </div>
+      <div class="sc-desc" id="sc-desc"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Process Configuration</div>
+      <div class="q-row">
+        <label for="quantum">Time Quantum (Round Robin):</label>
+        <input type="number" id="quantum" class="q-inp" value="3" min="1" />
+        <div class="pr-badge">⚡ Lower number = Higher priority</div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="pt">
+          <thead>
+            <tr>
+              <th>Process ID</th>
+              <th>Arrival Time</th>
+              <th>Burst Time</th>
+              <th>Priority (1=max)</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="procBody"></tbody>
+        </table>
+      </div>
+      <div class="tbl-actions">
+        <button class="btn btn-add" onclick="addRow()">+ Add Process</button>
+        <button class="btn btn-clear" onclick="clearAll()">✕ Clear All</button>
+      </div>
+    </div>
+
+    <div class="err" id="errBanner"></div>
+
+    <div class="action-group">
+      <div class="action-row">
+        <button class="run-btn run-rr" onclick="runRR()">▶ Show Round Robin Results</button>
+        <button class="run-btn run-pr" onclick="runPR()">▶ Show Priority Results</button>
+      </div>
+      <button class="cmp-btn" id="cmpBtn" onclick="runComparison()">⚖ Compare Both Algorithms</button>
+    </div>
+
+    <!-- RR Section -->
+    <div class="res-section" id="rrSection">
+      <div class="algo-header ah-rr">🔄 Round Robin — Results</div>
+      <div class="gantt-wrap">
+        <div class="gantt-label">Gantt Chart</div>
+        <div class="g-blocks" id="rrGantt"></div>
+        <div class="g-ticks" id="rrTicks"></div>
+        <div class="g-legend" id="rrLegend"></div>
+      </div>
+      <div class="metrics-breakdown" id="rrMetrics"></div>
+    </div>
+
+    <!-- PR Section -->
+    <div class="res-section" id="prSection">
+      <div class="algo-header ah-pr">⚡ Preemptive Priority — Results</div>
+      <div class="gantt-wrap">
+        <div class="gantt-label">Gantt Chart</div>
+        <div class="g-blocks" id="prGantt"></div>
+        <div class="g-ticks" id="prTicks"></div>
+        <div class="g-legend" id="prLegend"></div>
+      </div>
+      <div class="metrics-breakdown" id="prMetrics"></div>
+    </div>
+
+    <!-- Comparison -->
+    <div id="cmpSection">
+      <div class="card">
+        <div class="card-title">Comparison Analysis</div>
+        <div id="cmpContent"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Conclusion</div>
+        <div id="concContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+
+</html>
